@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wallivex – Privacy Policy &amp; Support</title>
+  <meta name="description" content="Official Privacy Policy and Support for the Android application Wallivex by AppsMakerDeluxe. 100% local firewall, zero tracking, ad-free.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="icon" type="image/png" href="../assets/icon-512.png">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <img src="../assets/icon-512.png" alt="Wallivex Icon" class="brand-icon">
+        <div>
+          <div class="brand-title">Wallivex</div>
+          <div class="brand-subtitle">App Firewall &amp; Privacy Guard – Privacy Policy</div>
+        </div>
+      </div>
+      <nav class="lang-switcher" aria-label="Language selection">
+        <a href="../index.html" class="lang-btn">Deutsch</a>
+        <a href="index.html" class="lang-btn active">English</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Trust Badges -->
+  <section class="trust-grid" aria-label="Key Privacy Features">
+    <div class="trust-badge">
+      <div class="trust-icon">🛡️</div>
+      <div>
+        <div class="trust-title">100% On-Device</div>
+        <div class="trust-desc">Local VPN tunnel without external servers. Zero data leakage.</div>
+      </div>
+    </div>
+    <div class="trust-badge">
+      <div class="trust-icon">🚫</div>
+      <div>
+        <div class="trust-title">Zero Tracking &amp; No Ads</div>
+        <div class="trust-desc">No ad networks, no analytics SDKs, no user profiling.</div>
+      </div>
+    </div>
+    <div class="trust-badge">
+      <div class="trust-icon">🔒</div>
+      <div>
+        <div class="trust-title">No Account Required</div>
+        <div class="trust-desc">No registration, no password, private right out of the box.</div>
+      </div>
+    </div>
+    <div class="trust-badge">
+      <div class="trust-icon">⚡</div>
+      <div>
+        <div class="trust-title">Per-App Control</div>
+        <div class="trust-desc">Allowed apps bypass directly without latency or overhead.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Nav -->
+  <nav class="nav-pills" aria-label="Section navigation">
+    <a href="#controller" class="nav-pill">Data Controller</a>
+    <a href="#vpnservice" class="nav-pill">VpnService Usage</a>
+    <a href="#principles" class="nav-pill">Core Principles</a>
+    <a href="#permissions" class="nav-pill">Permissions</a>
+    <a href="#dataflow" class="nav-pill">Data Flow</a>
+    <a href="#rights" class="nav-pill">Your Rights</a>
+    <a href="#contact" class="nav-pill">Contact</a>
+  </nav>
+
+  <!-- Main Privacy Policy Card -->
+  <article class="card">
+    <span class="tag-badge">Updated: September 2026</span>
+    <h1 class="card-title">Privacy Policy for Wallivex</h1>
+
+    <div class="info-box">
+      <div class="info-box-title">In a nutshell:</div>
+      Wallivex is a purely local Android security application designed to monitor and restrict network access for installed apps. Wallivex operates <strong>no external servers</strong>, stores no connection logs outside your device, and transmits zero data to AppsMakerDeluxe or third parties.
+    </div>
+
+    <section id="controller">
+      <h2>1. Data Controller</h2>
+      <p>The responsible controller for data processing under GDPR and international privacy regulations is:</p>
+      <p>
+        <strong>AppsMakerDeluxe</strong><br>
+        Developer Support: <a href="mailto:appsmakerdeluxe@gmail.com">appsmakerdeluxe@gmail.com</a>
+      </p>
+    </section>
+
+    <section id="vpnservice">
+      <h2>2. Use of Android VpnService (Prominent Disclosure)</h2>
+      <p>Wallivex utilizes Android’s official <code>VpnService</code> strictly for the purpose of establishing an <strong>on-device local firewall</strong>:</p>
+      <ul>
+        <li><strong>No Remote VPN Server:</strong> Your network traffic is <em>never</em> routed to external proxy or VPN servers. The tunnel remains 100% local on your device.</li>
+        <li><strong>Per-App Routing:</strong> Traffic from apps you allow bypasses the firewall directly through your hardware network interface (Wi-Fi or Cellular).</li>
+        <li><strong>Blocking Untrusted Apps:</strong> Packets from apps you designate as blocked are discarded locally within the device, preventing background telemetry or unwanted data transmission.</li>
+        <li><strong>Encrypted DNS Protection:</strong> If you choose a private DNS profile (such as AdGuard DNS or Cloudflare), DNS requests are sent to the provider's IP to block ad and tracker domains.</li>
+      </ul>
+    </section>
+
+    <section id="principles">
+      <h2>3. Core Principles &amp; Data Minimization</h2>
+      <p>The app <strong>Wallivex</strong> (Package name: <code>com.appsmakerdeluxe.wallivex</code>) adheres strictly to Privacy by Design:</p>
+      <ul>
+        <li><strong>Zero Analytics:</strong> No Google Analytics, Firebase Analytics, or tracking SDKs are integrated.</li>
+        <li><strong>Zero Ads:</strong> Completely ad-free experience.</li>
+        <li><strong>No Account:</strong> No sign-up or profile creation required.</li>
+        <li><strong>Local Storage:</strong> Your blocking rules and preferences reside exclusively in your device's local Android DataStore.</li>
+      </ul>
+    </section>
+
+    <section id="permissions">
+      <h2>4. Required Android Permissions</h2>
+      <p>Wallivex requests only the essential permissions necessary for its firewall capabilities:</p>
+      <ul>
+        <li><strong><code>android.permission.BIND_VPN_SERVICE</code>:</strong> Enables creation of the local protection tunnel, requiring one-time system consent.</li>
+        <li><strong><code>android.permission.FOREGROUND_SERVICE</code>:</strong> Keeps protection active in the background and displays live status in your notification drawer.</li>
+        <li><strong><code>android.permission.RECEIVE_BOOT_COMPLETED</code>:</strong> Restores firewall protection automatically after reboot if enabled.</li>
+        <li><strong><code>android.permission.POST_NOTIFICATIONS</code>:</strong> Displays the ongoing protection status on Android 13+.</li>
+      </ul>
+    </section>
+
+    <section id="dataflow">
+      <h2>5. Data Flow Overview</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Type</th>
+              <th>Purpose</th>
+              <th>Storage Location</th>
+              <th>Shared with Third Parties</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Blocking Rules (Package Names)</td>
+              <td>Enforcing firewall restrictions</td>
+              <td>Local device (DataStore)</td>
+              <td><strong>Never</strong></td>
+            </tr>
+            <tr>
+              <td>Installed Apps (Names &amp; Icons)</td>
+              <td>Displaying the selection list</td>
+              <td>Volatile memory (RAM)</td>
+              <td><strong>Never</strong></td>
+            </tr>
+            <tr>
+              <td>Network Packets</td>
+              <td>Local filtering / dropping</td>
+              <td>Remains on device (Discarded)</td>
+              <td><strong>Never</strong></td>
+            </tr>
+            <tr>
+              <td>DNS Provider Selection</td>
+              <td>Domain name resolution</td>
+              <td>Local device</td>
+              <td>Only to chosen DNS provider</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rights">
+      <h2>6. Your Privacy Rights (GDPR &amp; CCPA)</h2>
+      <p>Because Wallivex stores zero personal information on remote servers, all your data and configurations remain exclusively in your own control:</p>
+      <ul>
+        <li><strong>Deletion:</strong> Uninstalling the application or clearing app storage in Android Settings completely erases all rules and preferences.</li>
+        <li><strong>Inquiries:</strong> Feel free to reach out to us at any time with questions about privacy or functionality.</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>7. Contact &amp; Support</h2>
+      <p>For any inquiries, feedback, or support requests, please contact us directly at:</p>
+      <p>
+        Email: <a href="mailto:appsmakerdeluxe@gmail.com">appsmakerdeluxe@gmail.com</a><br>
+        Developer: <strong>AppsMakerDeluxe</strong>
+      </p>
+    </section>
+
+  </article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>&copy; 2026 AppsMakerDeluxe. All rights reserved.</div>
+    <div>Wallivex – Local App Firewall &amp; Privacy Guard for Android</div>
+  </div>
+</footer>
+
+</body>
+</html>
