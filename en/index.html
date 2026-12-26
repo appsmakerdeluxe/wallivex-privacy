@@ -17,7 +17,7 @@
         <img src="../assets/icon-512.png" alt="Wallivex Icon" class="brand-icon">
         <div>
           <div class="brand-title">Wallivex</div>
-          <div class="brand-subtitle">App Firewall &amp; Privacy Guard – Privacy Policy</div>
+          <div class="brand-subtitle">Local App Firewall – Privacy Policy</div>
         </div>
       </div>
       <nav class="lang-switcher" aria-label="Language selection">
@@ -35,7 +35,7 @@
     <div class="trust-badge">
       <div class="trust-icon">🛡️</div>
       <div>
-        <div class="trust-title">100% On-Device</div>
+        <div class="trust-title">Local firewall tunnel</div>
         <div class="trust-desc">Local VPN tunnel; Google Play Free ads use AdMob and may share ad-related data with Google.</div>
       </div>
     </div>
@@ -57,7 +57,7 @@
       <div class="trust-icon">⚡</div>
       <div>
         <div class="trust-title">Per-App Control</div>
-        <div class="trust-desc">Allowed apps bypass directly without latency or overhead.</div>
+        <div class="trust-desc">Allowed apps bypass the local firewall tunnel.</div>
       </div>
     </div>
   </section>
@@ -80,7 +80,7 @@
 
     <div class="info-box">
       <div class="info-box-title">In a nutshell:</div>
-      Wallivex processes firewall rules and connection history locally and operates no backend for those app features. AppsMakerDeluxe does not receive this app content. The Google Play Free version displays ads via AdMob; Google may process ad-related data as described below.
+      Wallivex processes firewall rules and preferences locally and operates no backend for those app features. AppsMakerDeluxe does not receive this app content. The Google Play Free version displays ads via AdMob; Google may process ad-related data as described below.
     </div>
 
     <section id="controller">
@@ -97,10 +97,10 @@
       <h2>2. Use of Android VpnService (Prominent Disclosure)</h2>
       <p>Wallivex utilizes Android’s official <code>VpnService</code> strictly for the purpose of establishing an <strong>on-device local firewall</strong>:</p>
       <ul>
-        <li><strong>No Remote VPN Server:</strong> Your network traffic is <em>never</em> routed to external proxy or VPN servers. The tunnel remains 100% local on your device.</li>
+        <li><strong>No Remote VPN Server:</strong> Wallivex operates no external proxy or VPN server. Its tunnel discards packets from blocked apps locally; allowed apps use their normal network connection.</li>
         <li><strong>Per-App Routing:</strong> Traffic from apps you allow bypasses the firewall directly through your hardware network interface (Wi-Fi or Cellular).</li>
-        <li><strong>Blocking Untrusted Apps:</strong> Packets from apps you designate as blocked are discarded locally within the device, preventing background telemetry or unwanted data transmission.</li>
-        <li><strong>Encrypted DNS Protection:</strong> If you choose a private DNS profile (such as AdGuard DNS or Cloudflare), DNS requests are sent to the provider's IP to block ad and tracker domains.</li>
+        <li><strong>Blocking Untrusted Apps:</strong> Packets from apps you designate as blocked are discarded locally within the device, when Android VPN rules are applied.</li>
+        <li><strong>DNS selection:</strong> The selected server IP is configured for the local VPN tunnel. Wallivex does not thereby provide encrypted DNS or DNS-based ad, tracker or phishing filtering for allowed apps.</li>
       </ul>
     </section>
 
@@ -152,16 +152,16 @@
               <td><strong>Never</strong></td>
             </tr>
             <tr>
-              <td>Network Packets</td>
-              <td>Local filtering / dropping</td>
+              <td>Network packets from blocked apps</td>
+              <td>Local packet discard</td>
               <td>Remains on device (Discarded)</td>
               <td><strong>Never</strong></td>
             </tr>
             <tr>
               <td>DNS Provider Selection</td>
-              <td>Domain name resolution</td>
+              <td>Local VPN tunnel configuration</td>
               <td>Local device</td>
-              <td>Only to chosen DNS provider</td>
+              <td>No DNS forwarding by Wallivex</td>
             </tr>
           </tbody>
         </table>
@@ -170,9 +170,9 @@
 
     <section id="rights">
       <h2>6. Your Privacy Rights (GDPR &amp; CCPA)</h2>
-      <p>Because Wallivex stores zero personal information on remote servers, all your data and configurations remain exclusively in your own control:</p>
+      <p>Wallivex stores firewall rules and preferences on your device; AdMob may process ad-related data as described below. Technical errors can cause Wallivex to write package names and status messages to the local Android system log. The app does not maintain a connection history for the firewall tunnel.</p>
       <ul>
-        <li><strong>Deletion:</strong> Uninstalling the application or clearing app storage in Android Settings completely erases all rules and preferences.</li>
+        <li><strong>Deletion:</strong> Uninstalling the application or clearing app storage in Android Settings removes local rules and preferences. This does not erase advertising data already processed by Google.</li>
         <li><strong>Inquiries:</strong> Feel free to reach out to us at any time with questions about privacy or functionality.</li>
       </ul>
     </section>
@@ -195,7 +195,7 @@
 <footer>
   <div class="wrap footer-inner">
     <div>&copy; 2026 AppsMakerDeluxe. All rights reserved.</div>
-    <div>Wallivex – Local App Firewall &amp; Privacy Guard for Android</div>
+    <div>Wallivex – Local App Firewall for Android</div>
    · <a href="https://appsmakerdeluxe.com/">appsmakerdeluxe.com</a></div>
 </footer>
 

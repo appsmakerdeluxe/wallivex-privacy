@@ -17,7 +17,7 @@
         <img src="assets/icon-512.png" alt="Wallivex Icon" class="brand-icon">
         <div>
           <div class="brand-title">Wallivex</div>
-          <div class="brand-subtitle">App-Firewall &amp; Tracker-Schutz – Datenschutzerklärung</div>
+          <div class="brand-subtitle">Lokale App-Firewall – Datenschutzerklärung</div>
         </div>
       </div>
       <nav class="lang-switcher" aria-label="Sprachauswahl">
@@ -35,8 +35,8 @@
     <div class="trust-badge">
       <div class="trust-icon">🛡️</div>
       <div>
-        <div class="trust-title">100% Lokal auf dem Gerät</div>
-        <div class="trust-desc">Lokaler VPN-Tunnel ohne externe Server. Kein Datenabfluss.</div>
+        <div class="trust-title">Lokaler Firewall-Tunnel</div>
+        <div class="trust-desc">Der Firewall-Tunnel nutzt keinen eigenen externen VPN-Server. Erlaubte Apps nutzen ihre normale Internetverbindung; AdMob verarbeitet anzeigebezogene Daten.</div>
       </div>
     </div>
     <div class="trust-badge">
@@ -57,7 +57,7 @@
       <div class="trust-icon">⚡</div>
       <div>
         <div class="trust-title">Volle Kontrolle pro App</div>
-        <div class="trust-desc">Erlaubte Apps werden verzögerungsfrei durchgereicht.</div>
+        <div class="trust-desc">Erlaubte Apps umgehen den lokalen Firewall-Tunnel.</div>
       </div>
     </div>
   </section>
@@ -80,7 +80,7 @@
 
     <div class="info-box">
       <div class="info-box-title">Kurz und transparent zusammengefasst:</div>
-      Wallivex verarbeitet Firewall-Regeln und Verbindungshistorie lokal auf Ihrem Gerät und betreibt dafür kein eigenes Backend. AppsMakerDeluxe erhält diese App-Inhalte nicht. Die kostenlose Google-Play-Version zeigt jedoch Werbung über AdMob; Google kann dabei anzeigebezogene Daten wie unten beschrieben verarbeiten.
+      Wallivex verarbeitet Firewall-Regeln und Einstellungen lokal auf Ihrem Gerät und betreibt dafür kein eigenes Backend. AppsMakerDeluxe erhält diese App-Inhalte nicht. Die kostenlose Google-Play-Version zeigt jedoch Werbung über AdMob; Google kann dabei anzeigebezogene Daten wie unten beschrieben verarbeiten.
     </div>
 
     <section id="verantwortlicher">
@@ -97,10 +97,10 @@
       <h2>2. Nutzung des Android VpnService (Transparenzhinweis)</h2>
       <p>Wallivex nutzt die offizielle Android-Schnittstelle <code>VpnService</code> ausschließlich zum Zweck einer <strong>lokalen Firewall auf dem Endgerät</strong>:</p>
       <ul>
-        <li><strong>Kein Remote-VPN-Server:</strong> Ihr Datenverkehr wird <em>nicht</em> über externe Proxy- oder VPN-Server umgeleitet. Der Tunnel verbleibt zu 100% lokal auf Ihrem Gerät (Loopback/Blackhole).</li>
-        <li><strong>Per-App-Filterung:</strong> Für von Ihnen erlaubte Apps umgeht der Datenverkehr die Firewall direkt und verlustfrei über die physische Netzwerkschnittstelle Ihres Geräts (WLAN / Mobilfunk).</li>
-        <li><strong>Blockieren unerwünschter Apps:</strong> Datenpakete von blockierten Anwendungen werden im lokalen Tunnel verworfen, sodass die jeweilige App keine Daten unbemerkt im Hintergrund senden oder empfangen kann.</li>
-        <li><strong>Optionale DNS-Filterung:</strong> Wenn Sie einen privaten DNS-Dienst (z. B. AdGuard DNS oder Cloudflare) auswählen, werden DNS-Anfragen verschlüsselt an die IP des gewählten Anbieters gerichtet, um Werbe- und Phishing-Domains abzuwehren.</li>
+        <li><strong>Kein Remote-VPN-Server:</strong> Wallivex betreibt keinen externen Proxy- oder VPN-Server. Der von Wallivex aufgebaute Tunnel verwirft Pakete blockierter Apps lokal; erlaubte Apps nutzen ihre normale Netzwerkverbindung.</li>
+        <li><strong>Per-App-Filterung:</strong> Für von Ihnen erlaubte Apps umgeht der Datenverkehr die Firewall direkt über die physische Netzwerkschnittstelle Ihres Geräts (WLAN / Mobilfunk).</li>
+        <li><strong>Blockieren unerwünschter Apps:</strong> Datenpakete von blockierten Anwendungen werden im lokalen Tunnel verworfen, sofern die Android-VPN-Regeln angewendet werden.</li>
+        <li><strong>DNS-Auswahl:</strong> Die ausgewählte Server-IP wird als DNS-Konfiguration für den lokalen VPN-Tunnel hinterlegt. Wallivex bietet damit keine verschlüsselte DNS-Verbindung und keine DNS-basierte Werbe-, Tracking- oder Phishing-Filterung für erlaubte Apps an.</li>
       </ul>
     </section>
 
@@ -111,7 +111,7 @@
         <li><strong>Keine separate Analyseplattform:</strong> Wallivex verwendet weder Firebase Analytics noch Google Analytics. Google AdMob kann jedoch anzeigebezogene Daten wie unten beschrieben verarbeiten.</li>
         <li>Die Aussage bezieht sich nur auf die App-Funktionen: Die kostenlose Google-Play-Version zeigt Werbung über Google AdMob. Das SDK kann Daten erheben und mit Google teilen; Einzelheiten stehen unten.</li>
         <li><strong>Kein Benutzerkonto:</strong> Zur Nutzung ist kein Login erforderlich.</li>
-        <li><strong>Lokale Einstellungen:</strong> Ihre Regeln (welche Apps gesperrt sind) werden ausschließlich verschlüsselt im lokalen Android DataStore Ihres Telefons gespeichert.</li>
+        <li><strong>Lokale Einstellungen:</strong> Ihre Regeln (welche Apps gesperrt sind) werden im lokalen Android DataStore Ihres Telefons gespeichert.</li>
       </ul>
     </section>
 
@@ -152,16 +152,16 @@
               <td><strong>Niemals</strong></td>
             </tr>
             <tr>
-              <td>Netzwerk-Datenpakete</td>
-              <td>Lokale Filterung / Verwerfung</td>
+              <td>Netzwerk-Datenpakete blockierter Apps</td>
+              <td>Lokale Verwerfung</td>
               <td>Verbleibt auf dem Gerät (Drop)</td>
               <td><strong>Niemals</strong></td>
             </tr>
             <tr>
               <td>DNS-Auswahl</td>
-              <td>Auflösung von Domainnamen</td>
+              <td>Konfiguration des lokalen VPN-Tunnels</td>
               <td>Lokal auf dem Gerät</td>
-              <td>Nur an gewählten DNS-Server</td>
+              <td>Keine DNS-Weiterleitung durch Wallivex</td>
             </tr>
           </tbody>
         </table>
@@ -170,9 +170,10 @@
 
     <section id="dsgvo">
       <h2>6. Ihre Rechte gemäß DSGVO</h2>
-      <p>Firewall-Regeln und Verbindungshistorie werden lokal auf Ihrem Smartphone gespeichert. AdMob kann anzeigebezogene Daten an Google übermitteln; Einzelheiten stehen unten.</p>
+      <p>Bei technischen Fehlern kann Wallivex Paketnamen und Statusmeldungen im lokalen Android-Systemprotokoll ausgeben. Die App führt keine Verbindungshistorie für den Firewall-Tunnel.</p>
+      <p>Firewall-Regeln und Einstellungen werden lokal auf Ihrem Smartphone gespeichert. AdMob kann anzeigebezogene Daten an Google übermitteln; Einzelheiten stehen unten.</p>
       <ul>
-        <li><strong>Löschung:</strong> Durch Deinstallation der App oder Löschen des App-Speichers in den Android-Einstellungen werden alle Regeln und Daten restlos von Ihrem Gerät entfernt.</li>
+        <li><strong>Löschung:</strong> Durch Deinstallation der App oder Löschen des App-Speichers in den Android-Einstellungen werden lokale Regeln und Einstellungen entfernt. Dies löscht keine von Google bereits verarbeiteten Werbedaten.</li>
         <li><strong>Auskunft &amp; Support:</strong> Bei Fragen zum Datenschutz oder zur Funktionsweise können Sie uns jederzeit kontaktieren.</li>
       </ul>
     </section>
@@ -199,7 +200,7 @@
 <footer>
   <div class="wrap footer-inner">
     <div>&copy; 2026 AppsMakerDeluxe. Alle Rechte vorbehalten.</div>
-    <div>Wallivex – Lokale App-Firewall &amp; Tracker-Schutz für Android</div>
+    <div>Wallivex – Lokale App-Firewall für Android</div>
    · <a href="https://appsmakerdeluxe.com/">appsmakerdeluxe.com</a></div>
 </footer>
 
